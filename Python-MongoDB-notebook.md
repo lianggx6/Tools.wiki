@@ -4,7 +4,8 @@
   CSDN:https://blog.csdn.net/ltuantuan/article/details/80281079                              
  （MongoDB可视化工具Compass的使用）。一个小例子。  
   * MongoDB是一种非关系型数据库，不同于MySQL等关系型数据库。MongoDB中的逻辑关系为数据库->集合（表）->文档（记录），文档为最小单位。  
-  * MongDB Compass为MongDB的可视化工具。除了常用的可视化操作，compass在集合上支持数据分析，即schema。分析后将出现图表，对于图表中的数据，点击后可自动出现在过滤器中，比较方便。![UE_P4O_K3__C_WMO_E_05K6](/uploads/48004d5922c4e97ad0fff4f08162b86f/UE_P4O_K3__C_WMO_E_05K6.png)  
+  * MongDB Compass为MongDB的可视化工具。除了常用的可视化操作，compass在集合上支持数据分析，即schema。分析后将出现图表，对于图表中的数据，点击后可自动出现在过滤器中，比较方便。
+  ![](http://m.qpic.cn/psb?/V12L7F4735Kps0/SYC2zV*hfLcWgI8Mlme9fWkkHD9uMapLSEoiARdDn3o!/b/dDQBAAAAAAAA&bo=WASOAgAAAAADF.I!&rf=viewer_4)
   * 其他的操作可以翻一下博客，现在还是去打Python吧。  
 
 #### Python MongoDB连接 
@@ -24,7 +25,7 @@ mydb.authenticate("aduser2", "HFtef9Jcc%8EheGt")   # 参数为用户名和密码
 ```
 
   * 对于pymongo库中的初始化MongoClient方法，博客中还有如下几种，uri那个没有验证成功。  
-  ![TIM图片20180926140438](/uploads/0431e03b20e37517568923d87452ba15/TIM图片20180926140438.png)  
+![](http://m.qpic.cn/psb?/V12L7F4735Kps0/WtMbpBsl1JPxtQB8cCDtpmZRBno.3hUVlRk3wE8FyS0!/b/dGcBAAAAAAAA&bo=YAMBAQAAAAADB0E!&rf=viewer_4)
   * 如下为获取数据库中所有database并验证某一数据库是否存在的方法，Python2与Python3语法不同。 
  
 ``` python
@@ -200,6 +201,19 @@ result = myCollection.update_one({"Low":{"$lt":1000}}, {"$inc": {"Low": 1000 }})
 # 筛选出"Low"小于1000的文档第一条并对其修改
 ```
 * update_many()使用方法基本一致，仅修改的文档数不同。  
+* 还有一些对单个字段进行修改的方法，描述如下：
+
+| 符号 | 含义 |
+| ------ | ------ |
+| $inc | 根据要添加的值递增该字段的值。 |
+| $mul | 将该字段的值乘以指定的值 |
+| $rename | 重命名字段 |
+| $setOnInsert | 操作时,操作给相应的字段赋值 |
+| $set | 用来指定一个键的值，如果不存在则创建它 |
+| $unset | 用来删除一个键的值 |
+| $min| 只有当指定的值小于现有字段值时才更新该字段 |
+| $max | 只有当指定的值大于现有字段值时才更新该字段 |
+| $currentDate | 设置当前日期字段的值，或者作为一个日期或时间戳 |
 
 ``` python
 result = myCollection.update_many({"Low":{"$lt":1000}}, {"$inc": { "Low": 1000 } })  
