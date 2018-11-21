@@ -1,1 +1,0 @@
-![](C:\Users\lianggx\Desktop\2018-11-21_155052.png)
