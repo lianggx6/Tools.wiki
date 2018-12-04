@@ -13,7 +13,7 @@
     * Series的构造函数中有以下几个参数：data代表要初始化的数据；index代表要指定的下标;name指定该series的名称，dtype可指定数据类型，但查了许久不知其正确的赋值方式。  
     * 如下为Series构造及初始化的几个简单例子，不代表全部。  
 
-    ``` python 
+``` python 
 # 使用list构造Series
 import pandas as pd
 mylist = [1000, 2000, 3000, 4000] 
@@ -31,11 +31,12 @@ mylist = [1000, 2000, 3000, 4000]
 myarray = np.array(mylist)
 s = pd.Series(myarray)
 print(s)
-    ```
+```  
+
 2. Series的数据选择  
     * Series的数据选择有如下几种方式：（1）使用位置下标或标签下标选择（2）使用位置切片或标签切片进行选择（3）使用布尔值索引进行选择。  
 
-    ``` python
+``` python
 mydict = {'A': 1000, 'B': 2000, 'C': 3000, 'D': 4000}
 s = pd.Series(mydict)
 # 使用位置下标或标签下标进行选择
@@ -53,11 +54,11 @@ s7 = s['A':'C'] # 选择标签A-C之间的数据（包括两端）
 # 使用布尔索引选择数据
 s8 = s[s > 3000] # 选择s中大于3000的数据
 #这种写法pycharm会报警告s为Series,不能和int比较
-    ```
+```
 3. Series的插入与删除  
     * Series使用drop()和pop()方法删除数据，两者的不同在于drop()方法返回一个删除后的副本，而pop()方法之间在源数据中删除。使用append()的方法增加数据。  
 
-    ``` python
+``` python
 mydict = {'A': 1000, 'B': 2000, 'C': 3000, 'D': 4000}
 s = pd.Series(mydict)
 # Series的删除
@@ -70,12 +71,12 @@ mydict2 = {'F': 6000, 'G': 7000}
 s2 = pd.Series(mydict2)
 s['E'] = 5000  # 可直接增加新的键值
 s3 = s.append(s2)  # 使用append可在后边接上一个series并返回副本
-    ```
+```
 4. Series的数据缺失  
     * Series中对于数据的缺失，使用NaN代替。NaN与None不同，本质是一个无法表示的float类型，NaN参与的运算结果均为NaN。  
     * Series中可使用notnull()方法判断值是否不为NaN,也可以使用isnull()方法判断值是否为空，还可以使用这两个方法选取缺失或为缺失的数据。  
 
-    ``` python 
+``` python 
 mydict = {'A': 1000, 'B': 2000, 'C': None, 'D': 4000}
 s = pd.Series(mydict)  # s[2]或s['C']中的值即为NaN
 s1 = s.isnull()  
@@ -89,11 +90,11 @@ s4 = s[s.notnull()]
 # 通过以上s3和s4，可以发现使用对应的bool类型的series也可以对series选取数据
 s5 = s.fillna(0)
 # 该方法将不存在的数据填充为0，并返回一个series
-    ```
+```
 5. Series的数据运算  
     * Series的数据运算功能比较强大且方法较多，这里只列举一些博客中遇到的。需要使用时可以搜博客或翻技术文档，之后有用到也会及时补充到这里。
   
-    ```` python 
+```` python 
 import pandas as pd
 import numpy as np
 mydict = {'A': 1, 'B': 2, 'C': None, 'D': 4}
@@ -111,7 +112,7 @@ s6 = np.exp(s)  # e的n次方，除此还有sqrt()开方、pow()乘幂运算等
 # 一些排序函数，NaN无论升序降序均排最后
 s7 = s.sort_values()  # 按值排序，参数ascending默认升序
 s8 = s.sort_indexs()  # 按索引排序， 参数ascending默认升序
-    ```
+```
 
 
 #### DataFrame结构的使用  
@@ -119,7 +120,7 @@ s8 = s.sort_indexs()  # 按索引排序， 参数ascending默认升序
     * DataFrame是一种表格式的结构，将Series的结构从一维拓展到二维，既有行索引也有列索引。DataFrame的创建也可分为（1）使用列表创建（2）使用字典创建（3）使用numpy数组创建等几类。但DataFrame作为一个二维结构，以上几种方式又可以组合使用，如字典里包列表、列表里包列表、列表里包字典等等，还可以使用Series，下方只是简单举例。  
     * DataFrame的构造函数中有几个参数。data代表要构造的数据，index代表行索引，columns代表列索引，dtype可以指定值类型。
     
-    ``` python 
+``` python 
 import pandas as pd
 import numpy as np
 #
@@ -150,7 +151,7 @@ d = pd.DataFrame(np.random.rand(3, 4))
 2. DataFrame的数据选取  
     * DataFrame的数据选取大概有以下几种方式。（1）通过属性名（列索引columns）对列进行选取（2）通过运算符[]选取列或进行切片（3）通过loc[]方法使用标签对行列进行选取（4）通过iloc[]方法使用位置对行列进行选取（5）通过运算符[]进行条件选取。
 
-    ``` python
+``` python
 import pandas as pd
 mylist = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
 mydict = {
@@ -189,7 +190,7 @@ d13 = d[d['c'] > 10]  # 以某一列作为条件筛选行
 d14 = d.loc[:, d.loc['y'] > 10]  # 以某一行作为条件筛选列，注意与上式的不同
 d15 = d.loc[d['c'] > 10, d.loc['y'] > 10]  # 将行和列作为筛选条件组合起来
 d16 = d.loc[(d['a'] > 3) & (d['c'] > 10)]  # 将条件通过& |进行组合
-    ```
+```
     * DataFrame数据选取简单总结：（1）不要总将DataFrame作为二维数组看待，因为标签索引优先于位置索引。（2）简单讲，选列时用d[col]，选行时用d.loc[row]。（3）使用位置定位直接使用d.iloc[x,y]。  
 3. DataFrame的删除和增加  
     * https://www.yiibai.com/pandas/python_pandas_dataframe.html
