@@ -94,7 +94,7 @@ s5 = s.fillna(0)
 5. Series的数据运算  
     * Series的数据运算功能比较强大且方法较多，这里只列举一些博客中遇到的。需要使用时可以搜博客或翻技术文档，之后有用到也会及时补充到这里。
   
-```` python 
+``` python 
 import pandas as pd
 import numpy as np
 mydict = {'A': 1, 'B': 2, 'C': None, 'D': 4}
@@ -111,15 +111,16 @@ s5 = np.log(s)  # log运算
 s6 = np.exp(s)  # e的n次方，除此还有sqrt()开方、pow()乘幂运算等
 # 一些排序函数，NaN无论升序降序均排最后
 s7 = s.sort_values()  # 按值排序，参数ascending默认升序
-s8 = s.sort_indexs()  # 按索引排序， 参数ascending默认升序
-```
+s8 = s.sort_indexs()  # 按索引排序， 参数ascending默认升序  
+```  
+
 
 
 #### DataFrame结构的使用  
 1. DataFrame的构造和初始化  
     * DataFrame是一种表格式的结构，将Series的结构从一维拓展到二维，既有行索引也有列索引。DataFrame的创建也可分为（1）使用列表创建（2）使用字典创建（3）使用numpy数组创建等几类。但DataFrame作为一个二维结构，以上几种方式又可以组合使用，如字典里包列表、列表里包列表、列表里包字典等等，还可以使用Series，下方只是简单举例。  
-    * DataFrame的构造函数中有几个参数。data代表要构造的数据，index代表行索引，columns代表列索引，dtype可以指定值类型。
-    
+    * DataFrame的构造函数中有几个参数。data代表要构造的数据，index代表行索引，columns代表列索引，dtype可以指定值类型。 
+
 ``` python 
 import pandas as pd
 import numpy as np
@@ -190,8 +191,12 @@ d13 = d[d['c'] > 10]  # 以某一列作为条件筛选行
 d14 = d.loc[:, d.loc['y'] > 10]  # 以某一行作为条件筛选列，注意与上式的不同
 d15 = d.loc[d['c'] > 10, d.loc['y'] > 10]  # 将行和列作为筛选条件组合起来
 d16 = d.loc[(d['a'] > 3) & (d['c'] > 10)]  # 将条件通过& |进行组合
-```
-    * DataFrame数据选取简单总结：（1）不要总将DataFrame作为二维数组看待，因为标签索引优先于位置索引。（2）简单讲，选列时用d[col]，选行时用d.loc[row]。（3）使用位置定位直接使用d.iloc[x,y]。  
+```  
+
+    * DataFrame数据选取简单总结： 
+    （1）不要总将DataFrame作为二维数组看待，因为标签索引优先于位置索引。 
+    （2）简单讲，选列时用d[col]，选行时用d.loc[row]。  
+    （3）使用位置定位直接使用d.iloc[x,y]。  
 3. DataFrame的删除和增加  
     * https://www.yiibai.com/pandas/python_pandas_dataframe.html
 
