@@ -21,7 +21,8 @@ src/redis-server
 2. 配置redis，后台运行  
 修改安装目录下的配置文件：redis.cof，这个是默认配置文件。  
 修改如下，daemonize 意为开启守护进程，如此可后台运行  
-bind 为绑定的IP地址  
+bind 为绑定的IP地址，只能绑定本机的地址，0.0.0.0是监听本机所有IP  
+详见：https://blog.csdn.net/a578977626/article/details/78202202  
 ```  
 daemonize yes  
 bind 0.0.0.0 
