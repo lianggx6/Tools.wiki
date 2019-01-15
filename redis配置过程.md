@@ -1,4 +1,6 @@
 ### redis安装  
+菜鸟教程：http://www.runoob.com/redis/redis-tutorial.html  
+
 1. 下载解压  
 
 ``` 
@@ -7,14 +9,41 @@ tar xzf redis-2.4.8.tar.gz
 cd redis-2.4.8
 make
 ``` 
-make前要确认安装了gcc，如果没有安装，则使用如下进行安装  
+  make前要确认安装了gcc，如果没有安装，则使用如下进行安装  
 ```  
 zypper install gcc
 ```  
-这样就安装成功了，在redis安装目录下运行如下语句，即可运行
+  这样就安装成功了，在redis安装目录下运行如下语句，即可运行
 ```
 src/redis-server
 ```  
 
 2. 配置redis，后台运行  
+修改安装目录下的配置文件：redis.cof，这个是默认配置文件。  
+修改如下，daemonize 意为开启守护进程，如此可后台运行  
+bind 为绑定的IP地址  
+```  
+daemonize yes  
+bind 0.0.0.0 
+```  
+ 
+其他配置的相关解释：http://www.runoob.com/redis/redis-conf.html  
+安装如下语句运行可加载特定配置文件  
+``` 
+src/redis-server redis.conf
+```  
 
+3. 使用redis客户端测试  
+```  shell
+src/redis-cli  # 进入本机redis客户端
+ping  # 测试联通
+CONFIG GET *  # 获取所有配置项，*可替换为某一具体配置项
+```  
+
+4. 密码验证  
+通过以下命令查看是否设置了密码验证,并进行修改  
+```  shell
+CONFIG get requirepass  # 查看是否设置密码验证，默认为空，即没有设置
+CONFIG set requirepass "password"  # 设置密码
+AUTH password  # 验证密码
+```  
