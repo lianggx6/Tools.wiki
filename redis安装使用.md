@@ -1,4 +1,4 @@
-### redis安装  
+### redis安装配置  
 菜鸟教程：http://www.runoob.com/redis/redis-tutorial.html  
 
 1. 下载解压  
@@ -47,4 +47,20 @@ CONFIG GET *  # 获取所有配置项，*可替换为某一具体配置项
 CONFIG get requirepass  # 查看是否设置密码验证，默认为空，即没有设置
 CONFIG set requirepass "password"  # 设置密码
 AUTH password  # 验证密码
+```   
+
+### redis使用  
+1. 登录redis客户端, host默认为127.0.0.1  
+``` shell
+redis-cli -h host -p port -a password
 ```  
+2. 选择数据库  
+``` shell
+SELECT index  # 默认是0号数据库  
+```    
+3. 基本数据类型——键（key)的相关操作  
+菜鸟教程：http://www.runoob.com/redis/redis-keys.html  
+方法概括：GET 、SET 、DEL 、EXISTS 、GETSET...  
+4. 
+
+ 
