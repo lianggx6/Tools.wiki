@@ -87,4 +87,5 @@ Redis 发布订阅(pub/sub)是一种消息通信模式：发送者(pub)发送消
 redis有一款可视化工具，Redis Desktop Manager，最新0.99版  
 官方下载链接：https://redisdesktop.com/download  
 然而官方的下载要钱，只能自己去找下载，然后0.99版的还极难找，好在找到了。  
-redis可视化工具使用很简单，打开左上角的连接到redis server ，填写名称端口密码就好了  
+redis可视化工具使用很简单，具体不多讲了。打开左上角的连接到redis server ，填写名称端口密码就好了  
+![](http://m.qpic.cn/psb?/V12L7F4735Kps0/0pPdolHUjQb8Xdf.e1p7vmHZ0EiyLpbXkZh8CJk80bg!/b/dL4AAAAAAAAA&bo=UAJ7AgAAAAADBwk!&rf=viewer_4)
