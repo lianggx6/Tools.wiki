@@ -84,6 +84,7 @@ Redis 发布订阅(pub/sub)是一种消息通信模式：发送者(pub)发送消
 方法概括： SUBSCRIBE（订阅频道）、UNSUBSCRIBE（取消订阅频道）、PUBLISH（向频道推送消息）、PSUBSCRIBE（订阅符合模式的所有频道）、PUNSUBSCRIBE（取消订阅符合模式的所有频道）  
 
 ### redis可视化工具
-redis有一款可视化工具，redis desktop manager，最新0.99版  
+redis有一款可视化工具，Redis Desktop Manager，最新0.99版  
 官方下载链接：https://redisdesktop.com/download  
-然而官方的下载要钱
+然而官方的下载要钱，只能自己去找下载，然后0.99版的还极难找，好在找到了。  
+redis可视化工具使用很简单，打开左上角的连接到redis server ，填写名称端口密码就好了  
