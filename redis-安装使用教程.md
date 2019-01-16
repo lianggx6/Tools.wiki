@@ -50,6 +50,7 @@ AUTH password  # 验证密码
 ```   
 
 ### redis使用  
+官方命令行解释文档：https://redis.io/commands  
 1. 登录redis客户端, host默认为127.0.0.1  
 ``` shell
 redis-cli -h host -p port -a password
