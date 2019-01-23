@@ -4,7 +4,7 @@
 1. 下载解压  
 
 ``` 
-wget http://redis.googlecode.com/files/redis-2.4.8.tar.gz
+wget http://download.redis.io/releases/redis-5.0.3.tar.gz
 tar xzf redis-2.4.8.tar.gz
 cd redis-2.4.8
 make
