@@ -8,6 +8,11 @@ $ git config --global user.email lianggx@example.com
 * 检查配置信息：  
 $ git config --list  
 
+### 生成添加ssh key  
+* 生成公钥私钥对，参数-C为用户邮箱  
+$ ssh-keygen -t rsa -C 'xxx@xxx.com'  
+* 然后打开~/.ssh/id_rsa.pub文件(~表示用户目录），复制其中的内容到git网站上的ssh key管理页面添加即可  
+
 ### git分支操作  
 * 列出当前分支：  
 $ git branch  
