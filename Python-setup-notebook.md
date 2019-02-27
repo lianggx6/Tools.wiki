@@ -14,5 +14,11 @@
             'liangtest = liang.manger:main',
         ],
     },
-```
+```  
+5. distutils的setup默认是不会打包py文件以外的文件的，可以向setup.py加入如下内容，data_files是需要包含文件的列表，这种方式是将文件以资源或数据文件的形式打入包中    
+``` python 
+    include_package_data=True,
+    data_files=["api/ctp/vnctpmd.so"]
+```  
+
 
