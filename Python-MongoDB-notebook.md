@@ -1,3 +1,4 @@
+GitHub链接：https://github.com/lianggx6/Tools/wiki/Python-MongoDB-notebook
 ## Python MongoDB 练习  
 #### mingoDB是什么？  
   * 参考资料  
@@ -12,15 +13,15 @@
   * 参考资料  
     菜鸟教程（比较全面，但有些部分没有成功）：http://www.runoob.com/python3/python-mongodb.html  
   * Python的MongoDB编程需要导入pymongo库，pip 安装即可。  
-  * Python中MongoDB数据库的链接。下边的是以公司数据库为例。对于使用Python链接MongoDB数据库，博客多以默认链接为主，提到用户名密码链接的较少，且部分没有证实可行。如下代码已链接成功。  
+  * Python中MongoDB数据库的链接。对于使用Python链接MongoDB数据库，博客多以默认链接为主，提到用户名密码链接的较少，且部分没有证实可行。如下代码已链接成功。  
 
-``` python
+```python
 import pymongo
 
-myClient = pymongo.MongoClient('113.108.181.148', 27701)  # 参数是IP和端口
+myClient = pymongo.MongoClient('IP', port)  # 参数是IP和端口
 mydb = myClient.admin  # 此行以及下行基本可以照抄
 # 此行意思基本是先获取数据库管理员的集合
-mydb.authenticate("aduser2", "HFtef9Jcc%8EheGt")   # 参数为用户名和密码
+mydb.authenticate("aduser", "abc%8EheGt")   # 参数为用户名和密码
 # 此行就是验证我们提供的账号密码是否具有在管理员集合中具有权限
 ```
 
@@ -28,7 +29,7 @@ mydb.authenticate("aduser2", "HFtef9Jcc%8EheGt")   # 参数为用户名和密码
 ![](http://m.qpic.cn/psb?/V12L7F4735Kps0/WtMbpBsl1JPxtQB8cCDtpmZRBno.3hUVlRk3wE8FyS0!/b/dGcBAAAAAAAA&bo=YAMBAQAAAAADB0E!&rf=viewer_4)
   * 如下为获取数据库中所有database并验证某一数据库是否存在的方法，Python2与Python3语法不同。 
  
-``` python
+```python
 dblist = myClient.database_names()
 if "test" in dblist:
     print "exist"
@@ -36,13 +37,13 @@ if "test" in dblist:
 
 * 如下语句为选中一个数据库和集合，即client.数据库名或数据库.集合名。MongoDB中对集合和数据库的显示只有在有内容插入之后才会在可视化工具中显示。
 
-``` python
+```python
 test = myClient.test2  # 选中一个数据库，如果没有则直接创建
 myCollection = test.testCollection # 选中数据库中的某个集合，如果没有则直接创建
-```  
+```
 * 获取数据库中所有集合并验证某一集合是否存在。  
 
-``` python
+```python
 collectionList = test.list_collection_names()
 print collectionList
 if 'testCollection' in collectionList:   # 判断集合是否存在
@@ -55,7 +56,7 @@ if 'testCollection' in collectionList:   # 判断集合是否存在
 * 向MongoDB中插入文档的函数包括insert(),insert_one(),insert_many()等，返回结果为pymongo库中的自定义类型InsertOneResult。插入的文档刚好可以对应Python中的字典类型。  
   插入一条文档的代码如下。  
 
-``` python
+```python
 myCollection = test.testCollection # 选中集合
 student = {
     'id': '20170101',
@@ -65,10 +66,10 @@ student = {
 }
 result = myCollection.insert_one(student)  # 插入数据、返回InsertOneResult对象
 print result
-```  
+```
 * 使用insert_many()方法可同时插入多条数据，并返回结果所在首地址.
 
-``` python
+```python
 myCollection = test.testCollection # 选中集合
 mylist = [
   { "name": "Taobao", "alexa": "100", "url": "https://www.taobao.com" },
@@ -79,10 +80,10 @@ mylist = [
 ]
 result = myCollection.insert_many(mylist) # 返回自定义对象
 print result.inserted_ids  # inserted_ids为id列表
-```  
+```
 * 插入文档时id可以指定，如不指定MongoDB可自动指定，且以16进制存储。如下为插入id代码。  
 
-``` python
+```python
 myCollection = test.testCollection # 选中集合
 mylist = [
   { "_id": 1, "name": "RUNOOB", "cn_name": "菜鸟教程"},
@@ -93,31 +94,31 @@ mylist = [
 ]
 result = myCollection.insert_many(mylist) # 返回自定义对象
 print result.inserted_ids  # inserted_ids为id列表
-```  
+```
 #### Python MongoDB查询数据  
 * 参考资料：  
   菜鸟教程：http://www.runoob.com/python3/python-mongodb-query-document.html  
   一篇讲得很全的博客：http://developer.51cto.com/art/201805/573924.htm  
-* pymongo中使用find_one()方法查询一条文档，若文档有多条，则只返回首条。参数中可设字段值进行过滤，类型需要为字典类型，没有过滤参数的情况下返回集合首个文档。代码如下，更改了数据库内容为公司拉取的交易数据。使用find_one()方法返回类型为字典。若查询不到返回None。  
+* pymongo中使用find_one()方法查询一条文档，若文档有多条，则只返回首条。参数中可设字段值进行过滤，类型需要为字典类型，没有过滤参数的情况下返回集合首个文档。代码如下，更改了数据库内容为交易数据。使用find_one()方法返回类型为字典。若查询不到返回None。  
 
-``` python
+```python
 test = myClient.test  # 选中一个数据库，如果没有则直接创建
 myCollection = test.SP # 选中集合
 result = myCollection.find_one({'code': "LCA3M"}) # 筛选code字段为"LCA3M"的文档
 print (result)
-```  
+```
 * 使用find()方法可查询多条数据，不设过滤参数的情况下查询集合中所有文档。相当于SQL中的select *。返回类型为Cursor相当于一个生成器，其有一个已被丢弃的方法count()可查看查询的记录条数。
 
-``` python
+```python
 myCollection = test.SP # 选中集合
 result = myCollection.find() # 查询所有数据
 print (result)
 for r in result:  # 遍历输出
     print r
-```  
+```
 * find中的筛选参数可以有以下选择。  
 
-``` python
+```python
 result = myCollection.find({"code": "LCA3M", "TurnoverVol": 9716})  
 # 参数字典中有多个字段，相当于“与”，即查询code为LCA3M且TurnoverVol为9716的数据
 
@@ -133,10 +134,10 @@ result = myCollection.find({"$where": "this.fields1 == this.fields2"})
 
 result = myCollection.find({}, {"code": 1}).distinct("code")
 #使用distinct去重查询
-```   
+```
 * find的过滤参数字段的条件键值还可以是字典，主要用法如下。  
 
-``` python
+```python
 result = myCollection.find({"Low": {"$gt": 10000}})
 # 该语句查询字段Low键值大于10000的文档。"$gt"为比较符号，代表大于。
 ```
@@ -164,7 +165,7 @@ result = myCollection.find({"Low": {"$gt": 10000}})
 
 * 使用count()方法可统计数据条数，使用limit()方法限制查询数量，使用sort()方法对查询结果进行排序,使用skip()偏移几个位置。
 
-``` python
+```python
 result = myCollection.find({"Low": {"$gt": 10000}}).count()  
 # 查询字段Low大于10000的数据条数
 
@@ -182,7 +183,7 @@ result = myCollection.find({"Low": {"$gt": 10000}}).skip(2)
   菜鸟教程：http://www.runoob.com/python3/python-mongodb-update-document.html  
 * pymongo中使用update_one()和update_many()更新数据，其区别同find()和find_many()相似。其第一个参数为过滤器，第二个参数为修改的字段，两者均为字典类型。其返回类型为一个Update_Result对象，且该对象下有两个属性matched_count，以及modified_count分别代表由条件匹配到的文档数以及修改的文档数。若要修改的字段在原文档中不存在，则默认添加该字段。  
 
-``` python
+```python
 myCollection = test.SP  # 选中集合
 result = myCollection.update_one({"code":"LCA3M"},{"$set": {"Low": 1234 }})  
 # 将code为"LCA3M"的第一条文档的“Low”键值修改为1234
@@ -190,13 +191,13 @@ print (result.matched_count, result.modified_count)
 ```
 * 对于第二个参数，除了键值为"$set"代表修改之外，还有其他的用法。例如使用"$unset"删除某一个值为多少的字段，使用"$inc"代表在原值的基础上加一个值。还有其他方法的话需要搜索查询。
 
-``` python
+```python
 result = myCollection.update_one({"code":"LCA3M"},{ "$inc": { "Low": 1234 } })  
 # 使用"$inc" 代表将Low字段增加1234
 ```
 * 另外，对于第一个参数使用的过滤器，理论上应和find时具有一样多的筛选条件，这里不过多列举，具体使用具体搜索。  
 
-``` python 
+```python 
 result = myCollection.update_one({"Low":{"$lt":1000}}, {"$inc": {"Low": 1000 }})  
 # 筛选出"Low"小于1000的文档第一条并对其修改
 ```
@@ -215,7 +216,7 @@ result = myCollection.update_one({"Low":{"$lt":1000}}, {"$inc": {"Low": 1000 }})
 | $max | 只有当指定的值大于现有字段值时才更新该字段 |
 | $currentDate | 设置当前日期字段的值，或者作为一个日期或时间戳 |
 
-``` python
+```python
 result = myCollection.update_many({"Low":{"$lt":1000}}, {"$inc": { "Low": 1000 } })  
 # 将所有"Low"小于1000的文档修改
 ```
@@ -224,14 +225,14 @@ result = myCollection.update_many({"Low":{"$lt":1000}}, {"$inc": { "Low": 1000 }
   菜鸟教程：http://www.runoob.com/python3/python-mongodb-delete-document.html  
 * 使用delete_one() 方法来删除一个文档，该方法第一个参数为过滤器，类型为字典，指定要删除哪些数据。该方法返回一个DeleteResult对象，该对象下有属性deleted_count代表删除的文档数。  
 
-``` python 
+```python 
 myCollection = test.testCollection  # 选中集合
 result = myCollection.delete_one({"address": "知乎"})
 # 将字段address为知乎的第一条文档删除
 ```
 * 使用delete_many() 方法来删除多个文档，其参数为过滤器，类型为字典，指定删除哪些文档。若该字典为空，则删除所有文档。  
 
-``` python
+```python
 result = myCollection.delete_many({"address": "知乎"})
 # 将字段address为知乎的所有文档删除
 result = myCollection.delete_many({})
@@ -239,7 +240,7 @@ result = myCollection.delete_many({})
 ```
 * 使用drop()方法可以删除掉该集合。使用上文提到的"$unset"删除某一个值为多少的字段。  
 
-``` python 
+```python 
 myCollection.drop()  # 删除myCollection集合
 myCollection.update_one({"name": "Taobao"}, {"$unset": {"name": ""}})
 # 将name为Taobao的文档的name字段删除
